@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k$ run through the positive integers.",
+      "id": "positive-index",
+      "lean_fragment": "(fun k : ℕ => (E544RamseyNumber (k + 1) : ℝ) - (E544RamseyNumber k : ℝ))\n    Filter.atTop Filter.atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two-colour Ramsey number $R(3,k)$ is the least integer $N$ such that every red–blue edge colouring of the complete graph $K_N$ contains a red triangle or a blue clique on $k$ vertices.",
+      "id": "ramsey-minimum",
+      "lean_fragment": "noncomputable def E544RamseyNumber (k : ℕ) : ℕ :=\n  sInf {n : ℕ | ∀ G : SimpleGraph (Fin n),\n    (SimpleGraph.completeGraph (Fin 3)).IsContained G ∨\n      (SimpleGraph.completeGraph (Fin k)).IsContained Gᶜ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, every simple graph on $N$ vertices contains a triangle or an independent set of size $k$.",
+      "id": "graph-equivalence",
+      "lean_fragment": "∀ G : SimpleGraph (Fin n),\n    (SimpleGraph.completeGraph (Fin 3)).IsContained G ∨\n      (SimpleGraph.completeGraph (Fin k)).IsContained Gᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $$R(3,k+1)-R(3,k)\\longrightarrow +\\infty \\qquad (k\\to\\infty).$$",
+      "id": "gap-divergence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Filter.Tendsto\n    (fun k : ℕ => (E544RamseyNumber (k + 1) : ℝ) - (E544RamseyNumber k : ℝ))\n    Filter.atTop Filter.atTop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cc7b8698edd4cf3a1ead7f2846b3fe8f9a5c411d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the triangle Ramsey number as the least order with the required property. It formalizes the claim that for every prescribed bound, all sufficiently late consecutive differences exceed it.",
+      "credit": "Paul Erdős and Vera T. Sós posed the divergence conjecture. Erdős recorded it in his 1981 paper, and Formal Conjectures records a corresponding open Lean statement.",
+      "motivation": "Triangle Ramsey numbers measure how many vertices force a triangle or an independent set of a prescribed size. This question asks how the required number of vertices changes when the independent set grows by one vertex.",
+      "statement": "Show that $$R(3,k+1)-R(3,k)\\longrightarrow +\\infty \\qquad (k\\to\\infty).$$",
+      "title": "Divergence of consecutive triangle Ramsey number differences"
+    },
+    "zh": {
+      "contribution": "这份 Lean 目标把三角形拉姆齐数定义为保证所需结构出现的最小顶点数，并把相邻差最终超过任意给定界的断言写成一个可供证明或否证的命题。",
+      "credit": "保罗·埃尔德什与维拉·索斯提出了这一发散猜想。埃尔德什在一九八一年的论文中记录了它，Formal Conjectures 收录了相应的开放 Lean 命题。",
+      "motivation": "三角形拉姆齐数衡量一个图至少需要多少个顶点，才能保证出现三角形或给定大小的独立集。这一问考察把所需的独立集大小增加一个顶点时，所需顶点数怎样变化。",
+      "statement": "证明 $$R(3,k+1)-R(3,k)\\longrightarrow +\\infty \\qquad (k\\to\\infty).$$",
+      "title": "相邻三角形拉姆齐数之差趋于无穷"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-203304-3305-ConsecutiveTriangleRamseyNumberDifferencesDiverge",
+  "review_scope": {
+    "boundary_cases": "At positive clique sizes, the empty host forces neither alternative, and size one has Ramsey value one. The Lean size-zero convention gives Ramsey value zero. Raising any cutoff to at least one makes this extra index irrelevant.",
+    "correspondence": {
+      "conclusion": "Every real bound has a natural cutoff such that each index at or above that cutoff has a consecutive Ramsey difference exceeding the bound.",
+      "correspondence": "Swapping red and blue preserves the least forcing order and changes the paper's Ramsey parameters to the manuscript's order. The two real casts and the two atTop filters agree with the consecutive difference and its limit in the first open declaration of the pinned Formal Conjectures file.",
+      "definitions": "For each fixed size, the frozen definition takes the least natural graph order forcing a triangle or an independent set of that size in every host. The finite Ramsey theorem ensures that the set of forcing orders has a minimum.",
+      "hypotheses": "The manuscript uses positive integer clique sizes and arbitrary simple graphs on each host order. The Lean target imposes the same eventual condition because the positive integers form a tail of the natural numbers.",
+      "reviewer": "site-review-kP36j6VVWT_XYoHnzD6t8pDWPp5Rh8-1ffK6pspz6uY",
+      "scope": "The target covers the first question of Erdős Problems 544 and equation (9) of the 1981 paper. The catalogue gives the little-o question separately. The paper labels the proportional-growth and normalized-gap statements as equations (9′) and (10).",
+      "source_statement": "Erdős Problems 544 first asks whether the consecutive triangle Ramsey number differences tend to positive infinity. Equation (9) of Erdős's 1981 paper states the same divergence with the color parameters swapped."
+    },
+    "dependencies": "The target uses Mathlib's finite simple graphs, graph complement, injective graph copies, the natural infimum, real arithmetic and order filters. Unfolding the pinned upstream classical Ramsey definition gives the same set of forcing orders.",
+    "domains": "Candidate host orders and sequence indices are natural numbers. A host is any simple graph on Fin n, and consecutive Ramsey values are cast separately to the reals before subtraction. The limit is taken over real bounds.",
+    "nonvacuity": "The finite Ramsey theorem gives a qualifying host order for every positive size, so the natural infimum is attained. Every tail of natural indices is nonempty and unbounded. The conjecture therefore imposes an actual lower-bound condition on every sufficiently late gap.",
+    "preparer": "site-publication-cc7b8698edd4cf3a1ead7f2846b3fe8f9a5c411d",
+    "reviewer": "site-review-kP36j6VVWT_XYoHnzD6t8pDWPp5Rh8-1ffK6pspz6uY",
+    "source_sha256": "127d13c19bca6f830316b12c1964dd841c6f1825c33eac6e054320cd59fc413c",
+    "target_digest": "b5ccd21d0563887ae7d8310fc021ffb84fa3312592422040143df1f226d7c6ff"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Vera T. Sós"
+    ],
+    "locator": "Erdős, 1981, section 1, printed page 11, equation 9 and the preceding attribution to Sós. This is the first question in Erdős Problems number 544.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős and Vera T. Sós posed the divergence conjecture. Erdős recorded it in his 1981 paper. Formal Conjectures records the corresponding open Lean statement.",
+    "revision": "cc7b8698edd4cf3a1ead7f2846b3fe8f9a5c411d",
+    "sha256": "127d13c19bca6f830316b12c1964dd841c6f1825c33eac6e054320cd59fc413c"
+  },
+  "source_digest": "127d13c19bca6f830316b12c1964dd841c6f1825c33eac6e054320cd59fc413c",
+  "sources": {
+    "README.md": {
+      "sha256": "127d13c19bca6f830316b12c1964dd841c6f1825c33eac6e054320cd59fc413c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The least host order forcing a triangle or an independent set of size k. -/\nnoncomputable def E544RamseyNumber (k : ℕ) : ℕ :=\n  sInf {n : ℕ | ∀ G : SimpleGraph (Fin n),\n    (SimpleGraph.completeGraph (Fin 3)).IsContained G ∨\n      (SimpleGraph.completeGraph (Fin k)).IsContained Gᶜ}\n\ndef wishpool_target_prop : Prop :=\n  Filter.Tendsto\n    (fun k : ℕ => (E544RamseyNumber (k + 1) : ℝ) - (E544RamseyNumber k : ℝ))\n    Filter.atTop Filter.atTop\n",
+    "state": "preparing",
+    "target_digest": "b5ccd21d0563887ae7d8310fc021ffb84fa3312592422040143df1f226d7c6ff"
+  },
+  "target_id": "proposition"
+}

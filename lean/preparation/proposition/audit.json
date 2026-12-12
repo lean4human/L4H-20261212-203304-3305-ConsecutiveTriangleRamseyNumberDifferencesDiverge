@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The Lean definition has Ramsey value zero at size zero because the empty clique embeds into the empty host. The only additional gap in the extended sequence is at index zero.",
+      "clause": "positive-index",
+      "conclusion": "The positive-size sequence has the same divergence statement as its natural-index extension.",
+      "definitions": "The index k is the varying clique size. Its successor supplies the next term of the sequence.",
+      "dependencies": "The natural atTop filter describes eventual truth along ordinary numerical tails. Replacing a cutoff by its maximum with one restricts it to positive indices.",
+      "hypotheses": "The manuscript assumes that the varying clique size is a positive integer. The cutoff may always be chosen at least one.",
+      "nonvacuity": "Positive natural indices are cofinal. For every natural cutoff there are positive indices at or above it.",
+      "quantifiers": "The domain filter ranges over a tail of natural indices. Each real bound may have its own natural cutoff.",
+      "scope_and_credit": "This tail convention preserves the index in the Erdős–Sós divergence question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For positive k the empty host is a counterexample to forcing. At k equal to one, every one-vertex host contains the required blue singleton, so the minimum is one.",
+      "clause": "ramsey-minimum",
+      "conclusion": "The minimum order itself forces one of the two cliques in every host. Each smaller order admits a host avoiding both alternatives.",
+      "definitions": "Taking sInf of this nonempty set of natural orders gives its least element. The best avoiding order, when k is positive, is one less than the least forcing order.",
+      "dependencies": "The pinned upstream definitions of classicalRamsey and graphRamsey unfold to the same infimum and the same universally quantified predicate.",
+      "hypotheses": "The paper and manuscript quantify over colorings of all edges of a finite complete graph. The host graph gives the red edges and its complement gives exactly the blue edges.",
+      "nonvacuity": "The finite two-color Ramsey theorem supplies a qualifying order for each positive k. Restriction to a subset of vertices shows that the forcing property persists at all larger orders.",
+      "quantifiers": "For each fixed k and candidate n, the condition is universal over hosts on Fin n. The triangle-or-clique disjunction is evaluated inside that universal quantifier.",
+      "scope_and_credit": "The minimum follows the Ramsey number convention that Erdős defines in section 1 of the 1981 paper. The conjecture concerns differences between consecutive such minima.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An injective copy cannot fit into a host with fewer vertices than the pattern. A singleton copy requires a vertex and has no adjacency condition.",
+      "clause": "graph-equivalence",
+      "conclusion": "The graph disjunction holds exactly when the corresponding red-blue coloring has a red triangle or a blue clique of the required size.",
+      "definitions": "IsContained asserts an injective adjacency-preserving map. A complete graph on three vertices inside G is a triangle. A complete graph on k vertices inside the complement of G is an independent set in G.",
+      "dependencies": "Mathlib defines IsContained through Copy and defines complement adjacency as distinct nonadjacent vertices. Completeness of each pattern makes edge preservation sufficient.",
+      "hypotheses": "The hosts are arbitrary finite simple graphs. Relabeling their vertices by Fin n preserves both of the required configurations.",
+      "nonvacuity": "On three vertices the complete host realizes the triangle alternative. On k vertices the edgeless host realizes the independent-set alternative.",
+      "quantifiers": "Every simple graph on Fin n is tested. Each successful alternative gives an injective map from the corresponding complete graph.",
+      "scope_and_credit": "This translates the source's two-color forcing predicate into its equivalent graph formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Changing any finite set of gaps leaves the eventual statement unchanged. The real-order formulation allows equality at a bound without changing divergence.",
+      "clause": "gap-divergence",
+      "conclusion": "The consecutive gaps tend to positive infinity. Its negation gives a real bound and, beyond every cutoff, a gap strictly below that bound.",
+      "definitions": "The gap subtracts the Ramsey value at k from the value at k plus one. Each value is converted to a real number before subtraction.",
+      "dependencies": "The two atTop filters supply the tail and the family of output bounds. These are the same filters used in the pinned Formal Conjectures declaration erdos_544.parts.i.",
+      "hypotheses": "There are no additional hypotheses on the sequence. The domain is the full natural tail and the target filter is the real atTop filter.",
+      "nonvacuity": "Every cutoff leaves infinitely many indices to check. Each gap must meet the chosen bound throughout that tail.",
+      "quantifiers": "For each real bound B there is a natural cutoff K such that every k at least K has gap at least B. Applying this condition to B plus one yields the equivalent strict inequality.",
+      "scope_and_credit": "This is the Erdős–Sós divergence recorded as equation (9) on printed page 11. The catalogue and the pinned Lean file give the little-o question separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "412d8f83c16b8387490758d75137ac47a9495c47cac56fc0f210e16203de1973",
+  "repository": "lean4human/L4H-20261212-203304-3305-ConsecutiveTriangleRamseyNumberDifferencesDiverge",
+  "reviewer_operation": "site-review-kP36j6VVWT_XYoHnzD6t8pDWPp5Rh8-1ffK6pspz6uY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first question in Erdős Problems 544 asks for divergence to positive infinity. Section 1 of Paul Erdős's 1981 paper prints the same claim as equation (9) on page 11, the third PDF page. The preceding sentence reads “V.T. Sós and I recently needed the following results.” The following text calls the statement unproved by the authors, and the catalogue credits Erdős and Sós. The paper defines the two-color Ramsey number as the least forcing order on printed pages 9 and 10. Swapping the colors gives the frozen order of the two clique sizes. Equation (9′), equation (10), and the catalogue's little-o question are separate statements. The pinned Formal Conjectures declaration at lines 42 to 45 gives the same divergence as an open proposition.",
+  "source_digest": "127d13c19bca6f830316b12c1964dd841c6f1825c33eac6e054320cd59fc413c",
+  "target_id": "proposition"
+}
