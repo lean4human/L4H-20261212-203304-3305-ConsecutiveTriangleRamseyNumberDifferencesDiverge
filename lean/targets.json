@@ -32,8 +32,8 @@
         "locator": "Erdős, 1981, section 1, printed page 11, equation 9 and the preceding attribution to Sós. This is the first question in Erdős Problems number 544.",
         "path": "README.md",
         "prior_credit": "Paul Erdős and Vera T. Sós posed the divergence conjecture. Erdős recorded it in his 1981 paper. Formal Conjectures records the corresponding open Lean statement.",
-        "revision": "a6fbf2356f1bd75f85abcce8ddf8b00b62d2fa7c",
-        "sha256": "ddc092a7f37b135abab61290e58699f0aa55138a641c2d9d792b965d0cbbd731"
+        "revision": "cc7b8698edd4cf3a1ead7f2846b3fe8f9a5c411d",
+        "sha256": "127d13c19bca6f830316b12c1964dd841c6f1825c33eac6e054320cd59fc413c"
       },
       "state": "preparing",
       "target_digest": "b5ccd21d0563887ae7d8310fc021ffb84fa3312592422040143df1f226d7c6ff"
