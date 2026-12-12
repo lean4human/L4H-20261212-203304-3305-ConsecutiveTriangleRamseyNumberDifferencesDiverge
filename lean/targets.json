@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-203304-3305-ConsecutiveTriangleRamseyNumberDifferencesDiverge",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that $$R(3,k+1)-R(3,k)\\longrightarrow +\\infty \\qquad (k\\to\\infty).$$",
+          "title": "Divergence of consecutive triangle Ramsey number differences",
+          "value": "This conjecture asks whether each successive step in the triangle Ramsey numbers eventually exceeds any prescribed bound. An explicit Lean target records that eventual quantifier and supports a proof or a counterexample to the conjecture."
+        },
+        "zh": {
+          "statement": "证明 $$R(3,k+1)-R(3,k)\\longrightarrow +\\infty \\qquad (k\\to\\infty).$$",
+          "title": "相邻三角形拉姆齐数之差趋于无穷",
+          "value": "这项猜想问三角形拉姆齐数的相邻差是否最终超过任意给定界。闭合 Lean 目标写明最终成立的量词，可独立验证对发散猜想的证明或否证。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Vera T. Sós"
+        ],
+        "locator": "Erdős, 1981, section 1, printed page 11, equation 9 and the preceding attribution to Sós. This is the first question in Erdős Problems number 544.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős and Vera T. Sós posed the divergence conjecture. Erdős recorded it in his 1981 paper. Formal Conjectures records the corresponding open Lean statement.",
+        "revision": "a6fbf2356f1bd75f85abcce8ddf8b00b62d2fa7c",
+        "sha256": "ddc092a7f37b135abab61290e58699f0aa55138a641c2d9d792b965d0cbbd731"
+      },
+      "state": "preparing",
+      "target_digest": "b5ccd21d0563887ae7d8310fc021ffb84fa3312592422040143df1f226d7c6ff"
+    }
+  }
 }
